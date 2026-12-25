@@ -1,0 +1,86 @@
+{
+  "channel": "gita",
+  "idPattern": "^bg-\\d\\d-\\d\\d$",
+  "batch": 7,
+  "audio": {
+    "files": [
+      "music.wav",
+      "sfx.wav"
+    ],
+    "command": [
+      "python3",
+      "scripts/make_music.py",
+      "{id}"
+    ]
+  },
+  "schedule": {
+    "mode": "schedule",
+    "times": [
+      "06:00"
+    ],
+    "timezone": "Asia/Kolkata",
+    "everyDays": 1,
+    "minHoursAhead": 24
+  },
+  "upload": {
+    "category": "Education",
+    "language": "en",
+    "madeForKids": false,
+    "containsSyntheticMedia": false,
+    "paidPromotion": false,
+    "notifySubscribers": true,
+    "createPlaylists": true,
+    "playlistPrivacy": "public"
+  },
+  "deleteAfterUpload": true,
+  "rules": [
+    {
+      "videos": "bg-*",
+      "format": "short",
+      "playlists": [
+        "Bhagavad Gita Shorts | One Shloka at a Time"
+      ]
+    },
+    {
+      "videos": "bg-01-*",
+      "format": "long",
+      "playlists": [
+        "Bhagavad Gita Verse by Verse | Chapter 1: Arjuna Vishada Yoga"
+      ]
+    },
+    {
+      "videos": "bg-02-*",
+      "format": "long",
+      "playlists": [
+        "Bhagavad Gita Verse by Verse | Chapter 2: Sankhya Yoga"
+      ]
+    }
+  ],
+  "formats": {
+    "long": {
+      "composition": "{Name}",
+      "video": "{Name}.mp4",
+      "thumbnail": "{Name}-Thumbnail",
+      "thumbnailFile": "thumbnail.jpg",
+      "thumbnailScale": 0.6667,
+      "captions": "subtitles.srt",
+      "text": {
+        "file": "youtube.md",
+        "section": "^Long-form video",
+        "playlist": "add the long-form video to \\*\\*(.+?)\\*\\*|^\\*\\*Long-form playlist title:\\*\\* (.+)$"
+      }
+    },
+    "short": {
+      "composition": "{Name}-Short",
+      "video": "{Name}-Short.mp4",
+      "thumbnail": "{Name}-ShortThumbnail",
+      "thumbnailFile": "short-thumbnail.jpg",
+      "publishOffsetMinutes": 720,
+      "text": {
+        "file": "youtube.md",
+        "section": "^Short$",
+        "playlist": "the Short to \\*\\*(.+?)\\*\\*|^\\*\\*Shorts playlist title:\\*\\* (.+)$"
+      }
+    }
+  }
+}

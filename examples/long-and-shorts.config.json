@@ -1,0 +1,55 @@
+{
+  "channel": "zen",
+  "idPattern": "^zen-",
+  "batch": 5,
+  "audio": {
+    "files": [
+      "music.wav",
+      "sfx.wav"
+    ],
+    "command": [
+      ".venv/bin/python",
+      "scripts/make_music.py",
+      "{id}"
+    ]
+  },
+  "schedule": {
+    "mode": "schedule",
+    "times": [
+      "06:00"
+    ],
+    "timezone": "Asia/Kolkata",
+    "everyDays": 1,
+    "minHoursAhead": 24
+  },
+  "upload": {
+    "category": "Film & Animation",
+    "language": "en",
+    "madeForKids": false
+  },
+  "deleteAfterUpload": true,
+  "formats": {
+    "long": {
+      "composition": "{Name}",
+      "video": "{Name}.mp4",
+      "thumbnail": "{Name}-Thumbnail",
+      "thumbnailFile": "thumbnail.jpg",
+      "thumbnailScale": 0.6667,
+      "captions": "subtitles.srt",
+      "text": {
+        "file": "youtube.md",
+        "section": "^Long version"
+      }
+    },
+    "short": {
+      "composition": "{Name}-Short",
+      "video": "{Name}-Short.mp4",
+      "thumbnail": "{Name}-ShortThumbnail",
+      "thumbnailFile": "short-thumbnail.jpg",
+      "text": {
+        "file": "youtube.md",
+        "section": "^YouTube Short"
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "yt-publisher",
+  "version": "1.0.0",
+  "description": "Render, upload, schedule and clean up YouTube videos from any Remotion project, in batches",
+  "keywords": [
+    "remotion",
+    "youtube",
+    "youtube-api",
+    "upload",
+    "scheduler",
+    "automation",
+    "cli"
+  ],
+  "author": "VeereshMB",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VeereshMB/yt-publisher.git"
+  },
+  "bin": {
+    "yt-publisher": "cli.cjs"
+  },
+  "files": [
+    "cli.cjs",
+    "lib",
+    "examples",
+    "docs"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

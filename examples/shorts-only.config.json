@@ -1,0 +1,42 @@
+{
+  "channel": "word-roots",
+  "idPattern": "^wr-\\d+-",
+  "batch": 5,
+  "audio": {
+    "files": [
+      "music.wav",
+      "sfx.wav"
+    ],
+    "command": [
+      ".venv/bin/python",
+      "scripts/make_music.py",
+      "{id}"
+    ]
+  },
+  "schedule": {
+    "mode": "schedule",
+    "times": [
+      "06:00"
+    ],
+    "timezone": "Asia/Kolkata",
+    "everyDays": 1,
+    "minHoursAhead": 24
+  },
+  "upload": {
+    "category": "Education",
+    "language": "en",
+    "madeForKids": false
+  },
+  "deleteAfterUpload": true,
+  "formats": {
+    "short": {
+      "composition": "{Name}-Short",
+      "video": "{Name}-Short.mp4",
+      "thumbnail": "{Name}-ShortThumbnail",
+      "thumbnailFile": "short-thumbnail.jpg",
+      "text": {
+        "file": "youtube.md"
+      }
+    }
+  }
+}
